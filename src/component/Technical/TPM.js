@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { toast } from 'react-toastify';
 import DatabaseSection from './DatabaseSection';
 import DbJoins from './DbJoins';
@@ -24,29 +24,26 @@ import DatabaseIndexing from './LessonTwo/DatabaseIndexing';
 import DatabaseOptimization from './LessonTwo/DatabaseOptimization';
 import GithubSection from './Version Control/Github';
 import MicroservicesSection from './Version Control/Microservices';
-import MicroServices from './MicroServices/MicroServices'
+import MicroServices from './MicroServices/MicroServices';
 import SecuritySection from './Version Control/Security';
 import LoadBalancingComponent from './Version Control/LoadBalancingComponent';
 import DataPipeline from './Version Control/DataPipeline';
 import BEArchitecture from './Version Control/BEArchitecture';
-import APIGateway2 from './MicroServices/APIGateway2'
-import  AuthConcepts from './MicroServices/AuthConcepts'
-import DataProtection from './MicroServices/DataProtection'
-import Wikis from './MicroServices/Wikis'
-import TechnicalDebts from './MicroServices/TechnicalDebts'
+import APIGateway2 from './MicroServices/APIGateway2';
+import AuthConcepts from './MicroServices/AuthConcepts';
+import DataProtection from './MicroServices/DataProtection';
+import Wikis from './MicroServices/Wikis';
+import TechnicalDebts from './MicroServices/TechnicalDebts';
 import TradeoffVersion2 from './MicroServices/TradeoffVersion2';
-import PartneringWithTeams from './MicroServices/PartneringWithTeams'
-import MVC from './MicroServices/MVC'
-import  ProcessMappings from './MicroServices/ProcessMappings'
-import Systemdesigns from './MicroServices/Systemdesigns'
-import SoftwareTesting from './MicroServices/SoftwareTesting'
+import PartneringWithTeams from './MicroServices/PartneringWithTeams';
+import MVC from './MicroServices/MVC';
+import ProcessMappings from './MicroServices/ProcessMappings';
+import Systemdesigns from './MicroServices/Systemdesigns';
+import SoftwareTesting from './MicroServices/SoftwareTesting';
 import CICD from './MicroServices/CICD';
-
 import StrategyDashboard from './StrategyDashboard';
 import TeamTask from './TeamTask';
 import StrategyCrud from './StrategyCrud';
-
-
 
 const TechnicalDashboard = () => {
   const [activeSection, setActiveSection] = useState(null);
@@ -55,12 +52,16 @@ const TechnicalDashboard = () => {
     coreTechnical: false,
     productManagement: false,
     systemScalability: false,
+    CoreConcepts: false,
+    TeamTask: false,
   });
-  
 
-  const cardData = [
+  const [searchTerm, setSearchTerm] = useState('');
+
+  // Stable card data — YOUR ORIGINAL CONTENT & ICONS
+  const cardData = useMemo(() => [
     // Section 1: Core Technical Concepts
-    {
+     {
       section: 'Core Technical Concepts',
       icon: '💻',
       iconColor: 'text-blue-600',
@@ -147,7 +148,7 @@ const TechnicalDashboard = () => {
       section: 'TPM Concepts',
       icon: '📄',
       iconColor: 'text-gray-600',
-      title: 'Strategy Documentation',
+      title: 'Product Strategy Documentation',
       description: ' Learn how to create and maintain effective strategy documentation to enhance team collaboration and knowledge sharing.',
       outcome: '',
       sectionName: 'strategydashboard',
@@ -158,7 +159,7 @@ const TechnicalDashboard = () => {
       section: 'TPM Concepts',
       icon: '🗄️' ,
       iconColor: 'text-red-600',
-      title: 'Product Strategy CRUD',
+      title: 'Create Product Strategy ',
       description: 'Create and store your product strategy ',
       outcome: 'Master CRUD operations for strategy documents.',
       sectionName: 'strategycrud',
@@ -483,9 +484,50 @@ const TechnicalDashboard = () => {
       outcome: 'Enhance team productivity and collaboration.',
       sectionName: 'TeamTask',
     },
+  ], []);
 
-  ];
+  // Stable sections
+  const sections = useMemo(() => [
+    { id: 'CoreConcepts', title: 'TPM Concepts', description: 'Understand scalable system architectures and collaborative tools...' },
+    { id: 'TeamTask', title: 'Team & Task Management', description: 'Explore effective team and task management...' },
+    { id: 'coreTechnical', title: 'Core Technical Concepts', description: 'Master essential technical concepts...' },
+    { id: 'productManagement', title: 'Product Management Practices', description: 'Learn key practices for effective product management...' },
+    { id: 'systemScalability', title: 'System Scalability & Collaboration', description: 'Understand scalable system architectures...' },
+  ], []);
 
+  // Filtered cards — SAFE toLowerCase
+  const filteredCards = useMemo(() => {
+    if (!searchTerm) return cardData;
+    const term = searchTerm.toLowerCase();
+    return cardData.filter(card => {
+      const title = (card.title || '').toLowerCase();
+      const description = (card.description || '').toLowerCase();
+      const outcome = (card.outcome || '').toLowerCase();
+      return title.includes(term) || description.includes(term) || outcome.includes(term);
+    });
+  }, [searchTerm, cardData]);
+
+  // Auto-open sections with matches
+  useEffect(() => {
+    if (!searchTerm) return;
+
+    const newOpenSections = { ...openSections };
+    let hasMatch = false;
+
+    sections.forEach((section) => {
+      const hasMatchInSection = filteredCards.some(card => card.section === section.title);
+      if (hasMatchInSection) {
+        newOpenSections[section.id] = true;
+        hasMatch = true;
+      }
+    });
+
+    if (hasMatch) {
+      setOpenSections(newOpenSections);
+    }
+  }, [searchTerm, filteredCards, sections, openSections]);
+
+  // Toast
   useEffect(() => {
     toast.info('Explore key PM concepts!', {
       toastId: 'welcome-dashboard',
@@ -494,166 +536,167 @@ const TechnicalDashboard = () => {
     });
   }, []);
 
-  const toggleOverview = () => {
-    setOpenOverview((prev) => !prev);
-  };
-
-  const toggleSection = (section) => {
-    setOpenSections((prev) => ({ ...prev, [section]: !prev[section] }));
-  };
-
+  const toggleOverview = () => setOpenOverview(prev => !prev);
+  const toggleSection = (section) => setOpenSections(prev => ({ ...prev, [section]: !prev[section] }));
   const handleSectionToggle = (sectionName) => {
     setActiveSection(sectionName);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
   const handleBackToOverview = () => {
     setActiveSection(null);
+    setSearchTerm('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
- 
-  const sections = [
-
-    {
-      id: 'CoreConcepts',
-      title: 'TPM Concepts',
-      description: 'Understand scalable system architectures and collaborative tools like Github, microservices, and load balancing.',
-    },
-
-    {
-      id: 'TeamTask',
-
-      title: 'Team & Task Management',
-      description: 'Explore effective team and task management strategies to enhance productivity and collaboration within product teams.',
-    },
-
-    {
-      id: 'coreTechnical',
-      title: 'Core Technical Concepts',
-      description: 'Master essential technical concepts for product management, including frontend, backend, APIs, databases, and strategic frameworks.',
-    },
-    {
-      id: 'productManagement',
-      title: 'Product Management Practices',
-      description: 'Learn key practices for effective product management, including Agile, cost management, feature feasibility, and database optimization.',
-    },
-    {
-      id: 'systemScalability',
-      title: 'System Scalability & Collaboration',
-      description: 'Understand scalable system architectures and collaborative tools like Github, microservices, and load balancing.',
-    },
-
-
-     
-  ];
-
   return (
     <div className="w-full min-h-screen bg-gray-50 font-sans flex flex-col mt-16">
-
       {activeSection && (
         <button
           onClick={handleBackToOverview}
           className="fixed mt-6 left-4 z-50 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-700 hover:to-yellow-800 text-white px-3 py-1 rounded-lg transition duration-300 text-sm hover:scale-105 focus:outline-none focus:ring-2 focus:ring-yellow-600"
           aria-label="Back to dashboard"
         >
-          ⬅️ Back
+          Back
         </button>
       )}
-      {/* Header and Overview */}
+
       {!activeSection && (
-        <header className="mb-8 border-b border-yellow-200 flex-1">
+        <header className="mb-8 border-b border-yellow-200">
           <div className="flex justify-between items-center m-4 bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg p-3">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold flex items-center text-gray-800">
-              <span className="mr-2 text-2xl">🌟</span>
+              <span className="mr-2 text-2xl">Star</span>
               Technical Product Management Masterclass
             </h1>
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={toggleOverview}
-                className="text-yellow-600 hover:text-yellow-700 text-sm sm:text-base"
-                aria-expanded={openOverview}
-                aria-controls="overview-section"
-              >
-                {openOverview ? 'Hide' : 'Show'}
-              </button>
-              
-            </div>
+            <button
+              onClick={toggleOverview}
+              className="text-yellow-600 hover:text-yellow-700 text-sm sm:text-base"
+              aria-expanded={openOverview}
+              aria-controls="overview-section"
+            >
+              {openOverview ? 'Hide' : 'Show'}
+            </button>
           </div>
+
+          {/* SEARCH BAR */}
+          <div className="mx-4 mb-4">
+            <input
+              type="text"
+              placeholder="Search topics, concepts, outcomes..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full px-4 py-2 rounded-lg border border-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition"
+            />
+          </div>
+
+          {/* SEARCH RESULTS */}
+          {searchTerm && filteredCards.length > 0 && (
+            <div className="m-4 p-6 bg-yellow-50 rounded-lg shadow-lg border border-yellow-300">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">
+                Search Results ({filteredCards.length})
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredCards.map((card) => (
+                  <div key={card.sectionName} className="p-4 bg-white rounded-lg shadow-md border border-yellow-300 hover:scale-105 transition">
+                    <div className="flex items-center mb-2">
+                      <span className={`text-3xl ${card.iconColor} mr-2`}>{card.icon}</span>
+                      <h4 className="text-md font-semibold text-gray-800">{card.title}</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-2"><strong>Section:</strong> {card.section}</p>
+                    <p className="text-gray-700 text-sm">{card.description}</p>
+                    <button
+                      onClick={() => handleSectionToggle(card.sectionName)}
+                      className="mt-3 bg-gradient-to-r from-yellow-600 to-yellow-700 text-white px-3 py-1 rounded text-xs"
+                    >
+                      Explore
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* NO RESULTS */}
+          {searchTerm && filteredCards.length === 0 && (
+            <div className="m-4 p-6 text-center text-gray-600">
+              No topics found for "<strong>{searchTerm}</strong>". Try different keywords.
+            </div>
+          )}
+
+          {/* OVERVIEW TEXT */}
           <div className={`transition-all duration-500 overflow-hidden ${openOverview ? 'max-h-max' : 'max-h-0'}`}>
             <div className="m-4 bg-yellow-50 p-4 sm:p-6 rounded-lg shadow-lg border border-yellow-300 text-center">
               <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
                 Explore key technical product management concepts, including frontend, backend, APIs, databases, Agile practices, and scalable system architectures to enhance your PM skills.
               </p>
             </div>
+          </div>
+
+          {/* MAIN SECTIONS */}
+          {!searchTerm && (
             <div className="m-4 max-w-7xl mx-auto">
-              {sections.map((section) => (
-                <div key={section.id} className="mb-8">
-                  <div className="flex justify-between items-center bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg p-3 sm:p-4">
-                    <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800">{section.title}</h2>
-                    <button
-                      onClick={() => toggleSection(section.id)}
-                      className="text-yellow-600 hover:text-yellow-700 text-sm sm:text-base"
-                      aria-expanded={openSections[section.id]}
-                      aria-controls={`${section.id}-section`}
-                    >
-                      {openSections[section.id] ? 'Hide' : 'Show'}
-                    </button>
-                  </div>
-                  <div className={`transition-all duration-500 overflow-hidden ${openSections[section.id] ? 'max-h-max' : 'max-h-0'}`}>
-                    <div className="mt-4 p-4 sm:p-6 bg-yellow-50 rounded-lg shadow-lg border border-yellow-300">
-                      <p className="text-sm sm:text-base text-gray-700 mb-4 leading-relaxed">{section.description}</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {cardData
-                          .filter((card) => card.section === section.title)
-                          .map((card) => (
-                            <div
-                              key={card.sectionName}
-                              className="p-4 sm:p-6 bg-white rounded-lg shadow-md border border-yellow-300 hover:scale-105 transition-transform duration-300"
-                              title={card.outcome}
-                            >
-                              <div className="flex items-center mb-4">
-                                <span className={`text-4xl ${card.iconColor} mr-3`}>{card.icon}</span>
-                                <h3 className="text-lg sm:text-xl font-semibold text-gray-800">{card.title}</h3>
+              {sections.map((section) => {
+                const cardsForSection = cardData.filter(c => c.section === section.title);
+                if (cardsForSection.length === 0) return null;
+
+                return (
+                  <div key={section.id} className="mb-8">
+                    <div className="flex justify-between items-center bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-lg p-3">
+                      <h2 className="text-lg font-semibold text-gray-800">{section.title}</h2>
+                      <button
+                        onClick={() => toggleSection(section.id)}
+                        className="text-yellow-600 hover:text-yellow-700 text-sm"
+                      >
+                        {openSections[section.id] ? 'Hide' : 'Show'}
+                      </button>
+                    </div>
+
+                    <div className={`transition-all duration-500 overflow-hidden ${openSections[section.id] ? 'max-h-max' : 'max-h-0'}`}>
+                      <div className="mt-4 p-4 bg-yellow-50 rounded-lg shadow-lg border border-yellow-300">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                          {cardsForSection.map((card) => (
+                            <div key={card.sectionName} className="p-4 bg-white rounded-lg shadow-md border border-yellow-300 hover:scale-105 transition">
+                              <div className="flex items-center mb-2">
+                                <span className={`text-3xl ${card.iconColor} mr-2`}>{card.icon}</span>
+                                <h4 className="text-md font-semibold text-gray-800">{card.title}</h4>
                               </div>
-                              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">{card.description}</p>
+                              <p className="text-gray-700 text-sm">{card.description}</p>
                               <button
                                 onClick={() => handleSectionToggle(card.sectionName)}
-                                className="mt-4 bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-700 hover:to-yellow-800 text-white px-4 py-2 rounded-lg transition duration-300 text-sm sm:text-base hover:scale-105 focus:outline-none focus:ring-2 focus:ring-yellow-600"
-                                aria-label={`Explore ${card.title}`}
+                                className="mt-3 bg-gradient-to-r from-yellow-600 to-yellow-700 text-white px-3 py-1 rounded text-xs"
                               >
-                                Explore Now
+                                Explore
                               </button>
                             </div>
                           ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
-              <div className="mt-6">
-               
-              </div>
+                );
+              })}
             </div>
-          </div>
+          )}
         </header>
       )}
 
-      {/* Content Display */}
+      {/* ACTIVE SECTION CONTENT */}
       {activeSection && (
         <section className="m-4 max-w-7xl mx-auto flex-1">
           <div className="bg-white p-4 sm:p-6 rounded-lg shadow-md border border-yellow-300">
-            <div className="flex items-center mb-4">
-              <span className={`text-4xl ${cardData.find((c) => c.sectionName === activeSection).iconColor} mr-3`}>
-                {cardData.find((c) => c.sectionName === activeSection).icon}
-              </span>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800">
-                {cardData.find((c) => c.sectionName === activeSection).title}
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-gray-700 mb-4 leading-relaxed">
-              {cardData.find((c) => c.sectionName === activeSection).description}
-            </p>
+            {(() => {
+              const card = cardData.find(c => c.sectionName === activeSection);
+              if (!card) return <p>Section not found.</p>;
+              return (
+                <>
+                  <div className="flex items-center mb-4">
+                    <span className={`text-4xl ${card.iconColor} mr-3`}>{card.icon}</span>
+                    <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800">{card.title}</h2>
+                  </div>
+                  <p className="text-sm sm:text-base text-gray-700 mb-4 leading-relaxed">{card.description}</p>
+                </>
+              );
+            })()}
+
             {activeSection === 'Frontend' && <FrontendSection />}
             {activeSection === 'Backend' && <BackendSection />}
             {activeSection === 'APIs' && <APISection />}
@@ -665,7 +708,6 @@ const TechnicalDashboard = () => {
             {activeSection === 'Agile' && <AgileMethodologyComponent />}
             {activeSection === 'Cost' && <CostManagement />}
             {activeSection === 'DatabaseComparison' && <DatabaseComparison />}
-             {activeSection === 'SystemArchitecture' && <SystemArchitectureSection />}
             {activeSection === 'Journey' && <CustomerJourneyMapping />}
             {activeSection === 'Feature' && <FeatureFeasibilityComponent />}
             {activeSection === 'Monitoring' && <MonitoringMetrics />}
@@ -675,39 +717,30 @@ const TechnicalDashboard = () => {
             {activeSection === 'DatabaseIndexing' && <DatabaseIndexing />}
             {activeSection === 'DatabaseOptimization' && <DatabaseOptimization />}
             {activeSection === 'github' && <GithubSection />}
-            {activeSection === 'microservices' && <MicroservicesSection/>}
+            {activeSection === 'microservices' && <MicroservicesSection />}
             {activeSection === 'security' && <SecuritySection />}
             {activeSection === 'loadbalancing' && <LoadBalancingComponent />}
             {activeSection === 'datapipeline' && <DataPipeline />}
-            {activeSection === 'bearchitecture' && <BEArchitecture/>}
-            {activeSection === 'sysarchitect' && <MicroServices/>}
-            {activeSection === 'apigateway2' && <APIGateway2/>}
-            {activeSection === 'securityconcepts' && <AuthConcepts/>}
-            {activeSection === 'dataprotection' && <DataProtection/>}
-            {activeSection === 'wikis' && <Wikis/>}
-            {activeSection === 'tradeoffs2' && <TradeoffVersion2/>}
-            {activeSection === 'TechnicalDebts' && <TechnicalDebts/>}
-            {activeSection === 'partner' && < PartneringWithTeams/>}
-            {activeSection === 'mvc' && < MVC/>}
-            {activeSection === 'processmappings' && <ProcessMappings/>}
-            {activeSection === 'systemdesigns' && <Systemdesigns/>}
-             {activeSection === 'swt' && <SoftwareTesting/>}
-             {activeSection === 'TeamTask' && <TeamTask/>}
-            {activeSection === 'strategycrud' && <StrategyCrud/>}
-          
-
-            {activeSection === 'cicd' && <CICD/>}
-            {activeSection === 'DbJoins' && <DbJoins/>}
-            {activeSection === 'strategydashboard' && <StrategyDashboard/>}
-
-            {/* Add more sections as needed */}
-           
-            
+            {activeSection === 'bearchitecture' && <BEArchitecture />}
+            {activeSection === 'sysarchitect' && <MicroServices />}
+            {activeSection === 'apigateway2' && <APIGateway2 />}
+            {activeSection === 'securityconcepts' && <AuthConcepts />}
+            {activeSection === 'dataprotection' && <DataProtection />}
+            {activeSection === 'wikis' && <Wikis />}
+            {activeSection === 'tradeoffs2' && <TradeoffVersion2 />}
+            {activeSection === 'TechnicalDebts' && <TechnicalDebts />}
+            {activeSection === 'partner' && <PartneringWithTeams />}
+            {activeSection === 'mvc' && <MVC />}
+            {activeSection === 'processmappings' && <ProcessMappings />}
+            {activeSection === 'systemdesigns' && <Systemdesigns />}
+            {activeSection === 'swt' && <SoftwareTesting />}
+            {activeSection === 'TeamTask' && <TeamTask />}
+            {activeSection === 'strategycrud' && <StrategyCrud />}
+            {activeSection === 'cicd' && <CICD />}
+            {activeSection === 'DbJoins' && <DbJoins />}
+            {activeSection === 'strategydashboard' && <StrategyDashboard />}
             {activeSection === 'QA' && <QASection />}
-             
-            <div className="mt-6">
-           
-            </div>
+             {activeSection === 'SystemArchitecture' && <SystemArchitectureSection />}
           </div>
         </section>
       )}

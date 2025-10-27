@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import   AdminChatUi from '../Chatdashboard/AdminChatUi';
+import StrategyDocumentForm from '../Technical/StrategyDocumentForm';
 import { 
   FaUsers, 
   FaUserShield, 
@@ -49,7 +50,13 @@ const Dashboard = () => {
               <AdminChatUi/>
             </div>
           );
-  
+
+         case 'strategydocuments':
+          return (
+            <div className="p-6 bg-white dark:bg-gray-700 rounded-lg shadow">
+              <StrategyDocumentForm/>
+            </div>
+          );
 
 
 
@@ -143,7 +150,16 @@ const Dashboard = () => {
                   <FaUserShield className="text-yellow-800 dark:text-gray-300 mr-3" />
                   <span className="text-yellow-800 dark:text-gray-300">Admins</span>
                 </li> 
-                
+
+                <li 
+                  onClick={() => handleNavClick('strategydocuments')}
+                  className={`flex items-center p-2 rounded cursor-pointer hover:bg-gray-200 dark:hover:bg-yellow-800 transition ${activeTab === 'strategydocuments' ? 'bg-gray-300 dark:bg-yellow-800' : ''}`} 
+                >
+                  <FaUserShield className="text-yellow-800 dark:text-gray-300 mr-3" />
+                  <span className="text-yellow-800 dark:text-gray-300">Course Work</span>
+                </li>
+
+
                  <li 
                   onClick={() => handleNavClick('reviews')}
                   className={`flex items-center p-2 rounded cursor-pointer hover:bg-gray-200 dark:hover:bg-yellow-800 transition ${activeTab === 'reviews' ? 'bg-gray-300 dark:bg-yellow-800' : ''}`}

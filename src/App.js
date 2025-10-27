@@ -32,6 +32,7 @@ import CompetitorAnalysis from './component/CompetitorAnalysis';
 import UserResearchDashboard from './component/UserResearchDashboard';
 import GTM from "./component/Premiums/GTM";
 
+
 // Registered Users components
 import Registration from './component/Auth/Registration';
 import Login from './component/Auth/Login';
@@ -217,6 +218,7 @@ const App = () => {
         <Route path="/sim" element={<Simulation/>} />
        <Route path="/seperate" element={<SeperationofUsers/>} />
         <Route path="/pmdashboard" element={<CoursesDashboard/>} /> 
+    
 
 
         
@@ -224,6 +226,7 @@ const App = () => {
  <Route path="/process" element={<ProcessMappings/>} />
  <Route path="/workout" element={<Workout/>} />
    <Route path="/models" element={<Projections/>} />
+
        
 
 
