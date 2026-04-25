@@ -226,11 +226,11 @@ export default function RideHailingPRD() {
   const [selectedSystemNode, setSelectedSystemNode] = useState(null); // MOBILE, API, etc
 
   // ERD nodes & edges
-  const [erdNodes, _setErdNodes, onErdNodesChange] = useNodesState(initialERDNodes);
-  const [erdEdges, _setErdEdges, onErdEdgesChange] = useEdgesState(initialERDEdges);
+  const [erdNodes, onErdNodesChange] = useNodesState(initialERDNodes);
+  const [erdEdges, onErdEdgesChange] = useEdgesState(initialERDEdges);
 
   // System nodes & edges
-  const [sysNodes, _setSysNodes, onSysNodesChange] = useNodesState(initialSystemNodes);
+  const [sysNodes, onSysNodesChange] = useNodesState(initialSystemNodes);
   const [sysEdges, setSysEdges, onSysEdgesChange] = useEdgesState(initialSystemEdges);
 
   // animate system edges periodically (simulate live data flow)
