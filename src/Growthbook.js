@@ -4,7 +4,7 @@ import { autoAttributesPlugin } from "@growthbook/growthbook/plugins";
 
 const growthbook = new GrowthBook({
   apiHost: "https://cdn.growthbook.io",
-  clientKey: "sdk-qOMORJsrs8Ah68f",
+  clientKey: "sdk-gC2NfK9q4sfLOfbm",
   enableDevMode: true,
   environment: process.env.REACT_APP_GB_ENV || "dev", // dev or prod
   trackingCallback: (experiment, result) => {

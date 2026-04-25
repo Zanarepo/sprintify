@@ -21,9 +21,6 @@ date_registered TIMESTAMP DEFAULT NOW()`,
 
   DRIVERS: `driver_id UUID PRIMARY KEY
 user_id UUID REFERENCES USERS(user_id) -- FK to USERS
-full_name TEXT NOT NULL
-email TEXT UNIQUE NOT NULL
-phone_number TEXT
 vehicle_number TEXT
 license_number TEXT
 verified BOOLEAN DEFAULT false
@@ -96,6 +93,22 @@ const initialERDEdges = [
     source: "RIDES",
     target: "PAYMENTS",
     label: "ride_id → payments",
+    animated: false,
+    markerEnd: { type: MarkerType.ArrowClosed },
+  },
+  {
+    id: "e_users_drivers",
+    source: "USERS",
+    target: "DRIVERS",
+    label: "user_id → drivers",
+    animated: false,
+    markerEnd: { type: MarkerType.ArrowClosed },
+  },
+  {
+    id: "e_users_payments",
+    source: "USERS",
+    target: "PAYMENTS",
+    label: "user_id → payments",
     animated: false,
     markerEnd: { type: MarkerType.ArrowClosed },
   },
@@ -202,7 +215,7 @@ const ToggleSection = ({ title, color = "bg-sky-600", children }) => {
 
 
 
-  // utility: show system node explanation
+// utility: show system node explanation
 
 /* --------------------
    Main component
@@ -213,11 +226,11 @@ export default function RideHailingPRD() {
   const [selectedSystemNode, setSelectedSystemNode] = useState(null); // MOBILE, API, etc
 
   // ERD nodes & edges
-  const [erdNodes,  onErdNodesChange] = useNodesState(initialERDNodes);
-  const [erdEdges, onErdEdgesChange] = useEdgesState(initialERDEdges);
+  const [erdNodes, setErdNodes, onErdNodesChange] = useNodesState(initialERDNodes);
+  const [erdEdges, setErdEdges, onErdEdgesChange] = useEdgesState(initialERDEdges);
 
   // System nodes & edges
-  const [sysNodes,  onSysNodesChange] = useNodesState(initialSystemNodes);
+  const [sysNodes, setSysNodes, onSysNodesChange] = useNodesState(initialSystemNodes);
   const [sysEdges, setSysEdges, onSysEdgesChange] = useEdgesState(initialSystemEdges);
 
   // animate system edges periodically (simulate live data flow)
@@ -593,7 +606,7 @@ export default function RideHailingPRD() {
 
             <h4 className="font-semibold mt-3">System Workflow</h4>
             <pre className="bg-gray-900 text-green-400 p-3 rounded-md overflow-auto text-xs md:text-sm">
-{`[ Rider ] → [ Request Ride ]
+              {`[ Rider ] → [ Request Ride ]
                 ↓
          [ Matching Algorithm ]
                 ↓
@@ -628,20 +641,20 @@ export default function RideHailingPRD() {
         content: (
           <>
             <SprintSysDesign
-                sysNodes={sysNodes}
-                sysEdges={sysEdges}
-                onSysNodesChange={onSysNodesChange}
-                onSysEdgesChange={onSysEdgesChange}
-                onSysNodeClick={onSysNodeClick}
-                selectedSystemNode={selectedSystemNode}
-                renderSystemExplanation={renderSystemExplanation}
+              sysNodes={sysNodes}
+              sysEdges={sysEdges}
+              onSysNodesChange={onSysNodesChange}
+              onSysEdgesChange={onSysEdgesChange}
+              onSysNodeClick={onSysNodeClick}
+              selectedSystemNode={selectedSystemNode}
+              renderSystemExplanation={renderSystemExplanation}
             />
           </>
         ),
       },
       {
         id: "timeline",
-        title: "🗓️ 11️⃣ Timeline / Roadmap",
+        title: "🗓️ 12️⃣ Timeline / Roadmap",
         color: "bg-violet-600",
         content: (
           <>
@@ -667,7 +680,7 @@ export default function RideHailingPRD() {
 
       {
         id: "kpis",
-        title: "✅ 12️⃣ Success Criteria / KPIs",
+        title: "✅ 13️⃣ Success Criteria / KPIs",
         color: "bg-emerald-700",
         content: (
           <>
@@ -686,7 +699,7 @@ export default function RideHailingPRD() {
 
       {
         id: "risks",
-        title: "⚠️ 13️⃣ Risks & Mitigations",
+        title: "⚠️ 14️⃣ Risks & Mitigations",
         color: "bg-red-600",
         content: (
           <>
@@ -712,7 +725,7 @@ export default function RideHailingPRD() {
 
       {
         id: "gtm",
-        title: "🚀 14️⃣ Go-To-Market (GTM) Strategy",
+        title: "🚀 15️⃣ Go-To-Market (GTM) Strategy",
         color: "bg-indigo-600",
         content: (
           <>
@@ -727,7 +740,7 @@ export default function RideHailingPRD() {
 
       {
         id: "deps",
-        title: "🔗 15️⃣ Dependencies",
+        title: "🔗 16️⃣ Dependencies",
         color: "bg-sky-700",
         content: (
           <>
@@ -747,7 +760,7 @@ export default function RideHailingPRD() {
 
       {
         id: "future",
-        title: "🧭 16️⃣ Future Enhancements (Post-MVP)",
+        title: "🧭 17️⃣ Future Enhancements (Post-MVP)",
         color: "bg-emerald-600",
         content: (
           <>
@@ -764,7 +777,7 @@ export default function RideHailingPRD() {
 
       {
         id: "scalability",
-        title: "🌱 17️⃣ Scalability & Long-Term Vision",
+        title: "🌱 18️⃣ Scalability & Long-Term Vision",
         color: "bg-lime-600",
         content: (
           <>
@@ -823,34 +836,7 @@ export default function RideHailingPRD() {
               )}
 
               {/* Insert the interactive System Architecture inside the timeline section (user asked to include both) */}
-              {sec.id === "timeline" && (
-                <>
-                  <div className="mt-4">
-                    <div className="w-full h-80 md:h-96 bg-white rounded-md border">
-                      <ReactFlow
-                        nodes={sysNodes}
-                        edges={sysEdges}
-                        onNodesChange={onSysNodesChange}
-                        onEdgesChange={onSysEdgesChange}
-                        onNodeClick={onSysNodeClick}
-                        fitView
-                      >
-                        <MiniMap nodeColor={(n) => "#0891b2"} zoomable pannable />
-                        <Controls />
-                        <Background gap={12} />
-                      </ReactFlow>
-                    </div>
-
-                    {selectedSystemNode && (
-                      <div className="mt-3">
-                        {renderSystemExplanation(selectedSystemNode)}
-                      </div>
-                    )}
-
-                    <div className="mt-2 text-xs text-slate-500">Tip: click a system node to inspect it and highlight related data flows.</div>
-                  </div>
-                </>
-              )}
+              {sec.id === "timeline" && null}
             </ToggleSection>
           ))}
         </main>

@@ -31,6 +31,7 @@ import MarketResearch from './component/MarketResearch';
 import CompetitorAnalysis from './component/CompetitorAnalysis';
 import UserResearchDashboard from './component/UserResearchDashboard';
 import GTM from "./component/Premiums/GTM";
+import Sellyticsdashboard from './component/Technical/Sellyticsdashboard';
 
 
 // Registered Users components
@@ -109,6 +110,8 @@ import Workout from "./component/GrowthPM/Workout";
 
 //Case Study
 import CaseStudy from './component/GrowthPM/CaseStudy/CaseStudy'
+import Profile from './component/Certificates/Profile';
+import CertificateViewer from './component/Certificates/CertificateViewer';
 
 
 
@@ -189,6 +192,7 @@ const App = () => {
             <Route path="/compare2" element={<FeatureComparisonMatrix />} />
             <Route path="/usernotify" element={<UsersNotifications />} /> 
             <Route path="/votings" element={<votings/>} />
+            <Route path="/sellytics" element={<Sellyticsdashboard/>} />
 
 
             
@@ -218,7 +222,7 @@ const App = () => {
         <Route path="/sim" element={<Simulation/>} />
        <Route path="/seperate" element={<SeperationofUsers/>} />
         <Route path="/pmdashboard" element={<CoursesDashboard/>} /> 
-    
+  
 
 
         
@@ -243,14 +247,10 @@ const App = () => {
    <Route path="/tpm3" element={<TPMDashboard3 />} />
     <Route path="/microservices" element={<MicroServices />} />
       <Route path="/apigate" element={<APIGateway2 />} />
-      <Route path="/auths" element={<AuthConcepts/>} />
-      
-         
+      <Route path="/auths" element={<AuthConcepts/>} />   
    { /* Intermediate*/}
    <Route path="/case" element={<CaseStudy/>} />
-   
-
-
+  
 
             <Route path="/burndown2" element={<BurnDownChart />} />
             <Route path="/activeusers2" element={<ActiveUsersComponent />} />
@@ -281,7 +281,9 @@ const App = () => {
             <Route path="/gtm" element={<GTM />} />
              <Route path="/" element={<Sprintifyhome/>} />
           <Route path="/certificate" element={<Certificate/>} />
-          <Route path="/certificate/:id" element={<CertificateViews />} />
+          <Route path="/certificate/:ids" element={<CertificateViews />} />
+            <Route path="/cert" element={<Profile/>} />
+              <Route path="/cert/:id" element={<CertificateViewer />} />
           </Routes>
             <Routes>
          
@@ -352,7 +354,7 @@ const App = () => {
         <Route path="/Collabodashboard" element={<CollaboDb/>} /> 
         <Route path="/sim" element={<Simulation/>} />
        <Route path="/seperate" element={<SeperationofUsers/>} />
-       
+         <Route path="/cert" element={<Profile/>} />
 
 
 
@@ -388,7 +390,7 @@ const App = () => {
               <Route path="/compare2" element={<FeatureComparisonMatrix />} />
               <Route path="/uat" element={<UATForms />} />
               <Route path="/" element={<Sprintifyhome/>} />
-
+  
 
               {/*GrwothPM*/}
              

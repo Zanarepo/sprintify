@@ -44,6 +44,8 @@ import CICD from './MicroServices/CICD';
 import StrategyDashboard from './StrategyDashboard';
 import TeamTask from './TeamTask';
 import StrategyCrud from './StrategyCrud';
+import CourseSyllabus from './CourseSyllabus';
+import CourseOutline from './CourseOutline';
 
 const TechnicalDashboard = () => {
   const [activeSection, setActiveSection] = useState(null);
@@ -54,6 +56,7 @@ const TechnicalDashboard = () => {
     systemScalability: false,
     CoreConcepts: false,
     TeamTask: false,
+    Syllabus: false,
   });
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -61,7 +64,18 @@ const TechnicalDashboard = () => {
   // Stable card data — YOUR ORIGINAL CONTENT & ICONS
   const cardData = useMemo(() => [
     // Section 1: Core Technical Concepts
-     {
+
+    {
+      section: 'Team & Task Management',
+      icon: '💻',
+      iconColor: 'text-blue-600',
+      title: 'Syllabus',
+      description: 'This section covers the entire syllabus for the Technical Product Manager course. Product managers need to understand UI/UX basics, user flows, and how frontend development impacts user experience.',
+      outcome: 'Syllabus for the Technical Product Manager course',
+      sectionName: 'CourseOutline',
+    },
+
+    {
       section: 'Core Technical Concepts',
       icon: '💻',
       iconColor: 'text-blue-600',
@@ -70,7 +84,7 @@ const TechnicalDashboard = () => {
       outcome: 'Learn UI/UX principles and frontend development basics.',
       sectionName: 'Frontend',
     },
-   
+
     {
       section: 'Core Technical Concepts',
       icon: '⚙️',
@@ -132,7 +146,7 @@ const TechnicalDashboard = () => {
       outcome: 'Apply Porter’s Five Forces for strategic PM decisions.',
       sectionName: 'Porters',
     },
- {
+    {
       section: 'TPM Concepts',
       icon: '📊',
       iconColor: 'text-yellow-600',
@@ -144,7 +158,7 @@ const TechnicalDashboard = () => {
 
 
 
-        {
+    {
       section: 'TPM Concepts',
       icon: '📄',
       iconColor: 'text-gray-600',
@@ -154,10 +168,10 @@ const TechnicalDashboard = () => {
       sectionName: 'strategydashboard',
     },
 
-    
+
     {
       section: 'TPM Concepts',
-      icon: '🗄️' ,
+      icon: '🗄️',
       iconColor: 'text-red-600',
       title: 'Create Product Strategy ',
       description: 'Create and store your product strategy ',
@@ -186,9 +200,9 @@ const TechnicalDashboard = () => {
       outcome: 'Implement CI/CD for efficient product delivery.',
       sectionName: 'cicd',
     },
-    
 
-   {
+
+    {
       section: 'TPM Concepts',
       icon: '📐',
       iconColor: 'text-yellow-600',
@@ -199,7 +213,7 @@ const TechnicalDashboard = () => {
     },
 
 
- {
+    {
       section: 'TPM Concepts',
       icon: '📊',
       iconColor: 'text-yellow-600',
@@ -208,8 +222,8 @@ const TechnicalDashboard = () => {
       outcome: '',
       sectionName: 'apigateway2',
     },
-   
-     {
+
+    {
       section: 'TPM Concepts',
       icon: '🗺️',
       iconColor: 'text-purple-600',
@@ -219,17 +233,17 @@ const TechnicalDashboard = () => {
       sectionName: 'processmappings',
     },
 
- {
+    {
       section: 'TPM Concepts',
       icon: '📊',
       iconColor: 'text-yellow-600',
       title: 'Security Concepts Software Devt',
       description: ' Learn Security Concepts for effective Product Deleivery',
-     sectionName: 'securityconcepts',
+      sectionName: 'securityconcepts',
     },
 
 
-     {
+    {
       section: 'TPM Concepts',
       icon: '📊',
       iconColor: 'text-yellow-600',
@@ -243,7 +257,7 @@ const TechnicalDashboard = () => {
 
 
 
-    
+
     {
       section: 'Core Technical Concepts',
       icon: '🧠',
@@ -295,7 +309,7 @@ const TechnicalDashboard = () => {
       sectionName: 'DatabaseComparison',
     },
 
-    
+
     {
       section: 'Product Management Practices',
       icon: '🗺️',
@@ -361,17 +375,17 @@ const TechnicalDashboard = () => {
       outcome: 'Learn Techincal Debt for effective Product Deleivery',
       sectionName: 'TechnicalDebts',
     },
-  {
-    section: 'TPM Concepts',
-    icon: '⚙️',
-    iconColor: 'text-green-600',
-    title: 'MVC',
-    description: 'Understanding MVC helps PMs bridge business needs and technical execution. It shows how user actions map to backend processes and data, clarifying dependencies and risks.',
-    outcome: 'Understand MVC for effective product management.',
-    sectionName: 'mvc',
-  },
+    {
+      section: 'TPM Concepts',
+      icon: '⚙️',
+      iconColor: 'text-green-600',
+      title: 'MVC',
+      description: 'Understanding MVC helps PMs bridge business needs and technical execution. It shows how user actions map to backend processes and data, clarifying dependencies and risks.',
+      outcome: 'Understand MVC for effective product management.',
+      sectionName: 'mvc',
+    },
 
- {
+    {
       section: 'TPM Concepts',
       icon: '🖥️',
       iconColor: 'text-gray-600',
@@ -381,7 +395,7 @@ const TechnicalDashboard = () => {
       sectionName: 'wikis',
     },
 
-      {
+    {
       section: 'TPM Concepts',
       icon: '⚡',
       iconColor: 'text-blue-600',
@@ -391,7 +405,7 @@ const TechnicalDashboard = () => {
       sectionName: 'tradeoffs2',
     },
 
- {
+    {
       section: 'TPM Concepts',
       icon: '⚡',
       iconColor: 'text-blue-600',
@@ -401,7 +415,7 @@ const TechnicalDashboard = () => {
       sectionName: 'partner',
     },
 
-    
+
     {
       section: 'Product Management Practices',
       icon: '🔍',
@@ -414,10 +428,10 @@ const TechnicalDashboard = () => {
 
 
 
-    
-  
 
-      
+
+
+
     // Section 3: System Scalability & Collaboration
     {
       section: 'System Scalability & Collaboration',
@@ -474,15 +488,24 @@ const TechnicalDashboard = () => {
       sectionName: 'bearchitecture',
     },
 
-// section for Team & Task Management
+    // section for Team & Task Management
     {
       section: 'Team & Task Management',
-      icon: '👥', 
+      icon: '👥',
       iconColor: 'text-green-600',
       title: 'Team & Task Management',
       description: 'Explore effective team and task management strategies to enhance productivity and collaboration within product teams.',
       outcome: 'Enhance team productivity and collaboration.',
       sectionName: 'TeamTask',
+    },
+    {
+      section: 'Teams & Task Management',
+      icon: '📋',
+      iconColor: 'text-yellow-600',
+      title: '8-Week Course Syllabus',
+      description: 'Explore the full structured 8-week Technical Product Management Masterclass syllabus — covering Databases, ERDs, APIs, Product Strategy, Wikis, Technical Concepts, System Architecture, and a Capstone Project.',
+      outcome: 'Navigate the complete course roadmap and understand every module, task, and learning outcome.',
+      sectionName: 'CourseSyllabus',
     },
   ], []);
 
@@ -739,8 +762,10 @@ const TechnicalDashboard = () => {
             {activeSection === 'cicd' && <CICD />}
             {activeSection === 'DbJoins' && <DbJoins />}
             {activeSection === 'strategydashboard' && <StrategyDashboard />}
+            {activeSection === 'CourseSyllabus' && <CourseSyllabus />}
+            {activeSection === 'CourseOutline' && <CourseOutline />}
             {activeSection === 'QA' && <QASection />}
-             {activeSection === 'SystemArchitecture' && <SystemArchitectureSection />}
+            {activeSection === 'SystemArchitecture' && <SystemArchitectureSection />}
           </div>
         </section>
       )}

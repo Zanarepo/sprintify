@@ -46,20 +46,39 @@ const nodeExplanations = {
   "6": `📍 Map & Location Services (Mapbox or OpenStreetMap) provide geolocation, route optimization, and real-time tracking between rider and driver.`,
 };
 
-export default function SystemDesign() {
-  const [nodes, , onNodesChange] = useNodesState(initialNodes);
-  const [edges, , onEdgesChange] = useEdgesState(initialEdges);
-  const [selectedNode, setSelectedNode] = useState(null);
+export default function SystemDesign({
+  sysNodes,
+  sysEdges,
+  onSysNodesChange,
+  onSysEdgesChange,
+  onSysNodeClick,
+  selectedSystemNode,
+  renderSystemExplanation
+}) {
+  const [internalNodes, , onInternalNodesChange] = useNodesState(initialNodes);
+  const [internalEdges, , onInternalEdgesChange] = useEdgesState(initialEdges);
+  const [internalSelectedNode, setInternalSelectedNode] = useState(null);
 
-  const onNodeClick = useCallback((_, node) => {
-    setSelectedNode({
-      id: node.id,
-      title: node.data.label,
-      description: nodeExplanations[node.id],
-    });
-  }, []);
+  // Use props if provided, otherwise fallback to internal state
+  const nodes = sysNodes || internalNodes;
+  const edges = sysEdges || internalEdges;
+  const onNodesChange = onSysNodesChange || onInternalNodesChange;
+  const onEdgesChange = onSysEdgesChange || onInternalEdgesChange;
+  const selectedNode = internalSelectedNode; // For backwards compatibility within internal JSX
 
-  const closeModal = () => setSelectedNode(null);
+  const onNodeClick = useCallback((event, node) => {
+    if (onSysNodeClick) {
+      onSysNodeClick(event, node);
+    } else {
+      setInternalSelectedNode({
+        id: node.id,
+        title: node.data.label,
+        description: nodeExplanations[node.id],
+      });
+    }
+  }, [onSysNodeClick]);
+
+  const closeModal = () => setInternalSelectedNode(null);
 
   return (
     <div
@@ -147,7 +166,7 @@ export default function SystemDesign() {
       </div>
 
       {/* Modal Popup */}
-      {selectedNode && (
+      {(selectedNode || (selectedSystemNode && renderSystemExplanation)) && (
         <div
           style={{
             position: "fixed",
@@ -190,10 +209,10 @@ export default function SystemDesign() {
               ✖
             </button>
 
-            <h2 style={{ color: "#007bff", marginBottom: "1rem" }}>{selectedNode.title}</h2>
-            <p style={{ color: "#333", fontSize: "1rem", lineHeight: "1.6" }}>
-              {selectedNode.description}
-            </p>
+            <h2 style={{ color: "#007bff", marginBottom: "1rem" }}>{selectedNode?.title || selectedSystemNode}</h2>
+            <div style={{ color: "#333", fontSize: "1rem", lineHeight: "1.6" }}>
+              {selectedNode?.description || (selectedSystemNode && renderSystemExplanation && renderSystemExplanation(selectedSystemNode))}
+            </div>
           </div>
         </div>
       )}

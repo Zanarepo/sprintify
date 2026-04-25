@@ -1,0 +1,23 @@
+@page {
+  size: 1056px 816px;
+  margin: 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #certificate-print,
+  #certificate-print * {
+    visibility: visible;
+  }
+
+  #certificate-print {
+    position: absolute;
+    inset: 0;
+    width: 1056px;
+    height: 816px;
+    box-shadow: none !important;
+  }
+}

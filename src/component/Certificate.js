@@ -332,7 +332,7 @@ const Profile = () => {
                 <p className="text-sm font-certificate text-yellow-700 mb-3 sm:text-lg">This certifies that</p>
                 <p className="text-lg font-certificate font-extrabold text-yellow-900 mb-3 sm:text-2xl">{userData.full_name}</p>
                 <p className="text-sm font-certificate font-extrabold text-yellow-600 mb-3 sm:text-lg">has successfully completed a hands-on course on</p>
-                <p className="text-base font-certificate  font-certificate font-semibold text-yellow-800 mb-4 sm:text-xl">{userData.role}</p>
+                <p className="text-base font-semibold text-yellow-800 mb-4 sm:text-xl">{userData.role}</p>
                 <p className="text-xs font-certificate font-semibold text-yellow-800 mt-4 sm:text-sm">Duration: {duration}</p>
                 <div className="flex  flex-col sm:flex-row justify-between items-center px-4 sm:px-10">
                   <div className="text-left space-y-1 mb-4 sm:mb-0">
